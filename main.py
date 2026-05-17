@@ -38,8 +38,8 @@ def get_delivery_status(row):
         open_t = pd.to_datetime(row['Opening Time']).time()
         close_t = pd.to_datetime(row['Closing Time']).time()
 
-        if dt < open_t: return 'before opening'
-        if dt > close_t: return 'after closing'
+        if dt < open_t: return 'before '
+        if dt > close_t: return ' closing'
         return 'in working hours'
     except:
         return 'no shop hours'
@@ -48,5 +48,5 @@ def get_delivery_status(row):
 final_df['delivery_status'] = final_df.apply(get_delivery_status, axis=1)
 
 
-print("Результат аналізу невдалих доставок:")
+print("Analysis completed successfully")
 print(final_df[['Order ID', 'Name', 'Reason', 'delivery_status']])
